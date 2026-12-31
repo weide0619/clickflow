@@ -10,7 +10,7 @@ export function escapeHtml(value: unknown): string {
 }
 
 const BASE_CSS = `
-  :root { --navy:#102a43; --navy-2:#1d3f5e; --accent:#0e7490; --accent-2:#0891b2; --bg:#eef3f7; --ink:#102a43; --muted:#627d98; --line:#d9e2ec; --ok:#0f766e; --warn:#b45309; --danger:#b42318; }
+  :root { --navy:#102a43; --navy-2:#1d3f5e; --accent:#0e7490; --accent-2:#0891b2; --bg:#eef3f7; --ink:#102a43; --muted:#52677e; --line:#d9e2ec; --ok:#0f766e; --warn:#b45309; --danger:#b42318; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color:var(--ink); background:var(--bg); }
   a { color:var(--accent); text-decoration:none; }
@@ -59,7 +59,16 @@ const BASE_CSS = `
   .login-brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; margin-bottom:6px; }
   .login-card p { color:var(--muted); font-size:13px; line-height:1.6; }
   .error-text { color:#b42318; font-size:13px; margin:0 0 12px; }
-  @media (max-width: 700px) { .grid { grid-template-columns:1fr; } .topnav { display:none; } }
+  @media (max-width: 700px) {
+    .grid { grid-template-columns:minmax(0,1fr); }
+    .topbar { flex-wrap:wrap; height:auto; gap:12px; padding:14px; }
+    .topnav { order:3; flex-basis:100%; overflow-x:auto; }
+    .topnav a { white-space:nowrap; padding:13px 10px; }
+    .wrap { margin:20px auto; padding:0 12px 32px; }
+    .card { padding:16px; overflow-x:auto; }
+    .filter, .pager { flex-wrap:wrap; gap:10px; }
+    input, select, button { min-height:44px; max-width:100%; }
+  }
 `;
 
 function shell(title: string, active: 'form' | 'invoices' | 'none', body: string): string {

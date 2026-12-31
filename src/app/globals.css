@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Code", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   --color-ink-50: #f4f7fa;
   --color-ink-100: #e5edf4;
-  --color-ink-200: #cbd9e6;
+  --color-ink-200: #d8dee6;
   --color-ink-300: #9fb6cc;
   --color-ink-400: #6b88a4;
   --color-ink-500: #46637f;
@@ -48,9 +48,11 @@
   --color-rec-600: #7c3aed;
   --color-rec-700: #6d28d9;
 
-  --shadow-card: 0 1px 0 rgba(12, 27, 45, 0.04), 0 24px 48px -34px rgba(12, 27, 45, 0.38);
+  --shadow-card: 0 2px 6px #15263a08;
   --shadow-lift: 0 2px 0 rgba(12, 27, 45, 0.05), 0 28px 56px -28px rgba(12, 27, 45, 0.45);
 }
+
+:root { --accent: #006d69; }
 
 @layer base {
   *,
@@ -86,37 +88,15 @@
 }
 
 @layer components {
-  .app-canvas {
-    background-color: var(--color-canvas);
-    background-image: radial-gradient(circle at 1px 1px, rgba(12, 27, 45, 0.07) 1px, transparent 0);
-    background-size: 22px 22px;
-  }
-
-  .app-sidebar {
-    background-color: #08131f;
-    background-image:
-      linear-gradient(180deg, rgba(34, 211, 238, 0.08), transparent 34%),
-      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
-    background-size: auto, 20px 20px;
-  }
-
+  .app-canvas { background: #f5f6f8; }
+  .app-sidebar { background: #edf0f4; border-right: 1px solid #dfe3e8; }
   .nav-link {
-    @apply relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-300 transition-colors hover:bg-white/10 hover:text-white;
+    @apply flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-ink-700 transition-colors hover:bg-black/5;
   }
-
-  .nav-link-active {
-    @apply bg-white/10 text-white;
-  }
-
-  .nav-link-active::before {
-    content: '';
-    position: absolute;
-    left: -12px;
-    top: 9px;
-    bottom: 9px;
-    width: 3px;
-    border-radius: 999px;
-    background: var(--color-flow-400);
+  .nav-link-active, .nav-link-active:hover {
+    background: white;
+    color: var(--accent);
+    box-shadow: 0 1px 4px #182c4414;
   }
 
   .card {
@@ -124,7 +104,8 @@
   }
 
   .kicker {
-    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-flow-700;
+    font: 600 13px/1.4 var(--font-sans);
+    color: var(--accent);
   }
 
   .field-label {
@@ -150,7 +131,9 @@
   }
 
   .btn-flow {
-    @apply bg-flow-600 text-white hover:bg-flow-700 active:bg-flow-700;
+    background: var(--accent);
+    color: white;
+    &:hover { filter: brightness(.91); }
   }
 
   .btn-outline {
@@ -292,5 +275,29 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media screen {
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .data-table { font-variant-numeric: tabular-nums; }
+  .data-table th { font: 600 12px/1.5 var(--font-sans); letter-spacing: normal; text-transform: none; }
+  .data-table tbody tr:hover { background: #f5f8fc; }
+  .badge { letter-spacing: .01em; font-size: 11px; }
+  .card, main, main section, main header { min-width: 0; }
+  .btn { cursor: pointer; }
+  .btn:disabled { cursor: not-allowed; }
+  @media (max-width: 767px) {
+    .btn, .input, .select, nav a { min-height: 44px; }
+    .input, .select, .textarea { font-size: 16px; }
+    main :is(p, h1, h2, h3, code) { overflow-wrap: anywhere; }
+    main .btn { white-space: normal; }
+    main .badge { white-space: normal; overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { animation: none; }
   }
 }

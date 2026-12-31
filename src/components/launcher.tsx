@@ -92,18 +92,15 @@ export function Launcher({ portalUrl }: LauncherProps) {
         </div>
       ) : null}
 
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {/* Scenario 01 */}
         <section className="card relative flex flex-col overflow-hidden" data-testid="scenario-excel">
-          <span className="absolute inset-x-0 top-0 h-[3px] bg-flow-500" />
           <div className="flex items-start justify-between gap-4 px-5 pb-4 pt-6 sm:px-6">
             <div>
-              <p className="kicker">Scenario 01 · Batch data entry</p>
+              <p className="kicker">Batch data entry</p>
               <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.025em] text-ink-950">Excel-to-Form Assistant</h2>
               <p className="mt-2 text-sm leading-6 text-ink-500">
-                30 service entries from <span className="font-mono text-xs text-ink-700">form_batch_30rows.xlsx</span>{' '}
-                are typed into the legacy portal by Playwright. A dropped response at row 18 must not become a duplicate
-                entry.
+                Submit 30 service entries. If a receipt is lost, recovery checks the portal before retrying.
               </p>
             </div>
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-flow-100 text-flow-700">
@@ -116,7 +113,7 @@ export function Launcher({ portalUrl }: LauncherProps) {
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-500">
                 Fault injection
               </p>
-              <span className="chip">mock-portal :4010</span>
+              <span className="chip">Mock portal</span>
             </div>
 
             <label className="mt-3 flex items-start gap-2.5 text-sm text-ink-800">
@@ -130,7 +127,7 @@ export function Launcher({ portalUrl }: LauncherProps) {
               <span className="flex-1">
                 <span className="font-semibold">Drop response after write</span>
                 <span className="mt-0.5 block text-xs leading-5 text-ink-500">
-                  Portal commits the row and receipt, then kills the connection → ClickFlow must mark UNKNOWN and stop.
+                  The portal saves the entry but withholds its receipt. The batch pauses for reconciliation.
                 </span>
               </span>
             </label>
@@ -232,10 +229,9 @@ export function Launcher({ portalUrl }: LauncherProps) {
 
         {/* Scenario 02 */}
         <section className="card relative flex flex-col overflow-hidden" data-testid="scenario-invoice">
-          <span className="absolute inset-x-0 top-0 h-[3px] bg-rec-600" />
           <div className="flex items-start justify-between gap-4 px-5 pb-4 pt-6 sm:px-6">
             <div>
-              <p className="kicker text-rec-700">Scenario 02 · Document collection</p>
+              <p className="kicker text-rec-700">Document collection</p>
               <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.025em] text-ink-950">Invoice Collector</h2>
               <p className="mt-2 text-sm leading-6 text-ink-500">
                 Collect all 18 PDF invoices from a 3-page legacy Invoice Center. Page 2 can time out mid-run; recovery
@@ -252,7 +248,7 @@ export function Launcher({ portalUrl }: LauncherProps) {
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-500">
                 Fault injection
               </p>
-              <span className="chip">mock-portal :4010</span>
+              <span className="chip">Mock portal</span>
             </div>
 
             <label className="mt-3 flex items-start gap-2.5 text-sm text-ink-800">
