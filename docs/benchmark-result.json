@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-31T06:36:38.162Z",
+  "hardware": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "cpuCores": 12,
+    "totalMemoryGb": 39.6,
+    "platform": "win32 10.0.26300 (x64)",
+    "node": "v22.23.4",
+    "browserChannel": "chrome"
+  },
+  "excelToForm": {
+    "batchId": "ce259b8a-992b-478b-89a2-6c4409826ba8",
+    "finalStatus": "COMPLETED",
+    "initialMs": 6458,
+    "recoveryMs": 1994,
+    "totalMs": 8452,
+    "initial": {
+      "status": "NEEDS_RECOVERY",
+      "written": 18,
+      "missing": 12,
+      "duplicate": 0
+    },
+    "final": {
+      "input": 30,
+      "written": 30,
+      "duplicate": 0,
+      "missing": 0,
+      "faultsInjected": 1,
+      "reconciledFromUnknown": 1,
+      "complete": true
+    }
+  },
+  "invoiceCollector": {
+    "batchId": "c86cb1d0-6fd9-484b-bba0-2f6bb1434288",
+    "finalStatus": "COMPLETED",
+    "initialMs": 4675,
+    "recoveryMs": 1347,
+    "totalMs": 6022,
+    "initial": {
+      "downloaded": 6,
+      "missing": 12
+    },
+    "final": {
+      "input": 18,
+      "downloaded": 18,
+      "duplicate": 0,
+      "missing": 0,
+      "faultsInjected": 1,
+      "complete": true
+    }
+  }
+}
