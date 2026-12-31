@@ -1,5 +1,7 @@
 # ClickFlow
 
+[![CI](https://github.com/weide0619/clickflow/actions/workflows/ci.yml/badge.svg)](https://github.com/weide0619/clickflow/actions/workflows/ci.yml)
+
 **高可靠业务流程自动化机器人平台** · *Resilient Business Process Automation*
 
 Node.js 22 · TypeScript (strict) · Playwright · SQLite WAL + Drizzle ORM · Next.js 16 App Router · Tailwind CSS v4 · Zod · Vitest
